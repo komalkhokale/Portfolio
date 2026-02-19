@@ -1,0 +1,423 @@
+@import url("https://fonts.googleapis.com/css2?family=Cause:wght@100..900&family=News+Cycle:wght@400;700&family=Smooch+Sans:wght@100..900&display=swap");
+
+.about-container {
+  padding: 10vw;
+  font-family: "Cause", sans-serif;
+}
+
+/* ORANGE HIGHLIGHT */
+.about-container .education span {
+  color: #ff8a00;
+  font-weight: 600;
+}
+
+/* ---------------- ABOUT INTRO ---------------- */
+/* .about p {
+  text-align: center;
+  max-width: 80vw;
+  margin: 0 auto;
+  font-size: 4vw;         
+  font-weight: 500;
+  line-height: 1.4;
+} */
+
+
+.about-section {
+  display: flex;
+  gap: 6vw;
+  /* padding: 0 7vw; */
+  /* background: #000; */
+  color: #fff;
+}
+
+/* LEFT */
+.about-left {
+  width: 55%;
+}
+
+.about-title {
+  font-size: 6vw;
+  font-weight: 500;
+  margin-bottom: 1.5vw;
+}
+
+.about-desc {
+  max-width: 600px;
+  font-size: 1.1rem;
+  line-height: 1.7;
+  opacity: 0.75;
+}
+
+.about-desc b {
+  font-weight: 500;
+  color: #fff;
+}
+
+/* DIVIDER */
+.about-divider {
+  margin: 2.5vw 0;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* TAGS */
+.about-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.about-tags span {
+  padding: 8px 16px;
+  font-size: 0.85rem;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* EXPERIENCE */
+.about-exp {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.exp-row {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 200;
+  font-size: 0.95rem;
+  opacity: 0.75;
+}
+
+/* RIGHT IMAGE */
+.about-right {
+  width: 45%;
+}
+
+.about-right img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 8px;
+  filter: grayscale(100%) contrast(1.1);
+  /* transform: scaleX(-1); */
+}
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+  .about-section {
+    flex-direction: column;
+  }
+
+  .about-left,
+  .about-right {
+    width: 100%;
+  }
+
+  .about-title {
+    font-size: 10vw;
+  }
+}
+
+ button {
+  position: relative;
+  padding: 14px 36px;
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: #ffffff;
+  border-radius: 10px;
+  cursor: pointer;
+  overflow: hidden;
+
+  /* 🔥 animated inner gradient */
+  background: linear-gradient(
+    120deg,
+    #0a0a0a,
+    #1c1c1c,
+    #000000,
+    #2a2a2a
+  );
+  background-size: 300% 300%;
+  animation: innerFlow 6s ease infinite;
+
+  /* white border stays same */
+  border: 1.6px solid rgba(100, 100, 100, 0.75);
+
+  box-shadow:
+    0 0 14px rgba(255, 255, 255, 0.35),
+    inset 0 0 8px rgba(255, 255, 255, 0.18);
+
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+/* 🌫 outer glow */
+ button::before {
+  content: "";
+  position: absolute;
+  inset: -14px;
+  border-radius: inherit;
+  background: radial-gradient(
+    circle,
+    rgba(255,255,255,0.4),
+    transparent 70%
+  );
+  filter: blur(18px);
+  opacity: 0.9;
+  z-index: -1;
+}
+
+/* hover polish – NO WHITE FILL */
+button:hover {
+  transform: scale(1.05);
+  box-shadow:
+    0 0 20px rgba(63, 63, 63, 0.55),
+    inset 0 0 12px rgba(101, 101, 101, 0.25);
+}
+
+/* click */
+ button:active {
+  transform: scale(0.97);
+}
+
+.case-section {
+  margin-top: 60px;
+}
+
+/* GRID */
+.case-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2vw;
+}
+
+/* CARD */
+.case-card {
+  position: relative;
+  height: 420px;
+  border-radius: 18px;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+/* IMAGE */
+.case-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(100%);
+  /* transform: scale(1.01); */
+  transition: all 0.6s ease;
+}
+
+.case-card:hover img {
+  filter: grayscale(0%);
+  transform: scale(1);
+}
+
+/* OVERLAY */
+.case-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  padding-bottom: 24px;
+
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.65),
+    transparent 60%
+  );
+
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.case-card:hover .case-overlay {
+  opacity: 1;
+}
+
+/* BUTTON */
+.case-btn {
+  padding: 12px 30px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  transform: translateY(20px);
+  opacity: 0;
+  transition: all 0.4s ease;
+}
+
+.case-card:hover .case-btn {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ================= RESPONSIVE ================= */
+
+/* Tablets */
+@media (max-width: 1024px) {
+  .about-container {
+    padding: 12vw 8vw;
+  }
+
+  .about p {
+    font-size: 5vw;
+  }
+
+  .repo-btn {
+    margin-left: auto;
+    margin-right: auto;
+    display: flex;
+  }
+
+  .skills-head h1 {
+    font-size: 6vw;
+  }
+
+  .skills-head p {
+    font-size: 3vw;
+  }
+
+  .sub_heading {
+    font-size: 3.5vw;
+  }
+
+  .skill-box p {
+    font-size: 3vw;
+  }
+
+  .about-goal {
+    font-size: 3vw;
+  }
+
+  .about-goal h2 {
+    font-size: 5vw;
+  }
+
+  .about-goal p {
+    font-size: 4vw;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .about-container {
+    padding: 14vw 6vw;
+  }
+
+  .about p {
+    font-size: 6vw;
+    max-width: 100%;
+  }
+
+  .repo-btn {
+    font-size: 1rem;
+    padding: 14px 22px;
+  }
+
+  .skills-head h1,
+  .edu-heading {
+    font-size: 7vw;
+  }
+
+  .skills-head p {
+    font-size: 4vw;
+  }
+
+  .sub_heading {
+    font-size: 4.5vw;
+  }
+
+  .skill-box p {
+    font-size: 4vw;
+  }
+
+  .img {
+    justify-content: center;
+    gap: 4vw;
+  }
+
+  .img img {
+    width: 70px;
+    height: 70px;
+  }
+
+  .about-goal h2 {
+    font-size: 6vw;
+  }
+
+  .about-goal p {
+    font-size: 4.5vw;
+  }
+}
+
+/* Small Phones */
+@media (max-width: 480px) {
+  .about-container{
+    padding-top: 25vw;
+  }
+  .about p {
+    font-size: 7vw;
+    text-transform: capitalize;
+    max-width: fit-content;
+  }
+
+  .skills-head h1 {
+    font-size: 8vw;
+    margin-top: 3rem;
+    padding-top: 3rem;
+  }
+  
+  .sub_heading {
+    font-size: 5vw;
+  }
+
+  .skill-box p {
+    font-size: 4.5vw;
+  }
+  .skill-box {
+    margin-bottom: 1rem;
+  }
+
+  .about-goal h2 {
+    font-size: 6.5vw;
+  }
+
+  .about-goal p {
+    font-size: 5vw;
+    text-transform: capitalize;
+  }
+  .repo-btn{
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+  }
+}
+
